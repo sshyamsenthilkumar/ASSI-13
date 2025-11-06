@@ -1,0 +1,46 @@
+  -> Boundary Value Analysis (BVA) :
+
+-> Definition:
+Boundary Value Analysis is a black-box testing technique that focuses on testing the values at the boundaries between partitions.
+The idea is that software often fails at the edges of input ranges rather than in the middle.
+
+Instead of testing all possible values, you test:
+     * The minimum value,
+     * The maximum value,
+
+The values just below and just above those boundaries.
+
+Example Scenario:
+Suppose a system accepts age input between 18 and 60 (both inclusive).
+
+Valid Range: 18 ≤ age ≤ 60
+Test Cases (BVA):
+Test Case ID	Input (Age)	Expected Output	Reason
+TC1	17	Invalid	Just below lower boundary
+TC2	18	Valid	Lower boundary
+TC3	19	Valid	Just above lower boundary
+TC4	59	Valid	Just below upper boundary
+TC5	60	Valid	Upper boundary
+TC6	61	Invalid	Just above upper boundary
+
+
+   -> Equivalence Partitioning (EP) :
+
+Definition:
+      * Equivalence Partitioning is another black-box testing technique used to divide input data into partitions or classes where all inputs in a class are expected to behave the same way.
+      * If one value in a class works, others should too.
+      * This helps reduce the number of test cases while maintaining good coverage.
+
+Example Scenario:
+Using the same age input between 18 and 60 example:
+
+Equivalence Classes:
+Partition Type	Range	Expected Result
+Invalid Class 1	age < 18	Invalid
+Valid Class	18 ≤ age ≤ 60	Valid
+Invalid Class 2	age > 60	Invalid
+Test Cases (EP):
+Test Case ID	Input (Age)	Expected Output	Partition
+TC1	10	Invalid	Invalid Class 1
+TC2	30	Valid	Valid Class
+TC3	70	Invalid	Invalid Class 2
